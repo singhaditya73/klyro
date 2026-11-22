@@ -27,6 +27,7 @@ import { settingsDomain } from './settings'
 import { usage } from './usage'
 import { answerCache, AnswerCache } from './answer-cache'
 import { wrapUntrusted } from '../security/untrusted'
+import { mcp } from './mcp'
 
 let controller: AbortController | null = null
 
@@ -500,13 +501,70 @@ export async function sendChat(request: SendChatRequest): Promise<void> {
     startFirstTokenBudget(abort)
 
     try {
-      for await (const delta of withIdleTimeout(provider.chat({ ...baseOptions, turns }), {
-        onStall: () => abort.abort()
-      })) {
-        clearFirstTokenBudget()
-        if (firstTokenMs === null) firstTokenMs = Date.now() - startedAt
-        text += delta
-        emit({ type: 'delta', messageId: assistantId, text: delta })
+      const mcpTools = await mcp.toolSpecs().catch(() => [])
+
+      if (mcpTools.length > 0 && provider.chatWithTools) {
+        let currentTurns = [...turns]
+        const MAX_TOOL_ROUNDS = 4
+        for (let round = 0; round < MAX_TOOL_ROUNDS; round++) {
+          const calls: Array<{ id: string; name: string; argsJson: string }> = []
+          let roundText = ''
+          for await (const chunk of withIdleTimeout(
+            provider.chatWithTools({
+              ...baseOptions,
+              turns: currentTurns,
+              tools: mcpTools
+            }),
+            { onStall: () => abort.abort() }
+          )) {
+            clearFirstTokenBudget()
+            if (chunk.kind === 'text') {
+              if (firstTokenMs === null) firstTokenMs = Date.now() - startedAt
+              roundText += chunk.text
+              text += chunk.text
+              emit({ type: 'delta', messageId: assistantId, text: chunk.text })
+            } else if (chunk.kind === 'tool_calls') {
+              calls.push(...chunk.calls)
+            }
+          }
+
+          if (calls.length === 0 || abort.signal.aborted) break
+
+          currentTurns = [
+            ...currentTurns,
+            { role: 'assistant', text: roundText, toolCalls: calls }
+          ]
+
+          for (const call of calls) {
+            if (abort.signal.aborted) break
+            const statusNotice = `\n\n⚡ *[Calling MCP tool: ${call.name}]*...\n\n`
+            emit({ type: 'delta', messageId: assistantId, text: statusNotice })
+            text += statusNotice
+
+            const result = await mcp.invokeByName(call.name, call.argsJson)
+            audit.record('chat.tool-call', `Executed MCP tool ${call.name}`, {
+              ok: result.ok,
+              tool: result.toolName,
+              serverId: result.serverId
+            })
+            usage.record(providerId, 'chat', { toolCall: true })
+
+            currentTurns.push({
+              role: 'tool',
+              text: result.ok ? result.detail : `Error executing tool: ${result.detail}`,
+              toolCallId: call.id
+            })
+          }
+        }
+      } else {
+        for await (const delta of withIdleTimeout(provider.chat({ ...baseOptions, turns }), {
+          onStall: () => abort.abort()
+        })) {
+          clearFirstTokenBudget()
+          if (firstTokenMs === null) firstTokenMs = Date.now() - startedAt
+          text += delta
+          emit({ type: 'delta', messageId: assistantId, text: delta })
+        }
       }
     } catch (primaryErr) {
       clearFirstTokenBudget()

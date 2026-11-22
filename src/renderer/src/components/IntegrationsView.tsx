@@ -260,7 +260,12 @@ export function IntegrationsView(): React.ReactNode {
     try {
       const res = await window.klyro.mcpTestServer(id)
       if (res.ok) {
-        setMcpTestResult((prev) => ({ ...prev, [id]: 'Command found — server not started (MCP client not enabled yet)' }))
+        const toolNames = (res.tools ?? []).map((t: { name: string }) => t.name).slice(0, 4).join(', ')
+        const summary = res.toolsCount > 0
+          ? `Connected! Discovered ${res.toolsCount} tool${res.toolsCount === 1 ? '' : 's'}${toolNames ? ` (${toolNames}${res.toolsCount > 4 ? ', ...' : ''})` : ''}`
+          : 'Connected successfully to MCP server (0 tools exposed).'
+        setMcpTestResult((prev) => ({ ...prev, [id]: summary }))
+        await loadData()
       } else {
         setMcpTestResult((prev) => ({ ...prev, [id]: `Error: ${res.error}` }))
       }
@@ -275,7 +280,7 @@ export function IntegrationsView(): React.ReactNode {
     <>
       <PageHeader
         title="Integrations &amp; MCP"
-        description="Push meeting output to Slack or a CRM webhook, and save Model Context Protocol (MCP) server definitions for the MCP client that is still being built."
+        description="Push meeting output to Slack or CRM webhooks, and connect Model Context Protocol (MCP) servers to give Klyro real-time database, GitHub, Slack, and tool superpowers."
         icon={Blocks}
       />
 

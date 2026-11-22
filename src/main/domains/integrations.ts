@@ -1,7 +1,5 @@
-import { execFileSync } from 'node:child_process'
-import { existsSync } from 'node:fs'
 import { randomUUID } from 'node:crypto'
-import type { DirectIntegrations, MCPServerConfig, MCPServerState, MeetingCrmNotes } from '@shared/types'
+import type { DirectIntegrations, MCPServerConfig, MCPServerState, MCPTool, MeetingCrmNotes } from '@shared/types'
 import { JsonStore } from '../store/json-store'
 import { secrets } from '../security/secrets'
 import { logger } from '../logger'
@@ -67,19 +65,6 @@ const DEFAULT_STORE: IntegrationsStoreData = {
   ]
 }
 
-/** Is `command` something this machine can run? */
-function commandExists(command: string): boolean {
-  if (command.includes('/') || command.includes('\\')) return existsSync(command)
-  try {
-    execFileSync(process.platform === 'win32' ? 'where' : 'which', [command], {
-      stdio: 'ignore',
-      timeout: 2000
-    })
-    return true
-  } catch {
-    return false
-  }
-}
 
 export class IntegrationsDomain {
   private store: JsonStore<IntegrationsStoreData> | null = null
@@ -409,19 +394,18 @@ export class IntegrationsDomain {
   }
 
   /* ---------- MCP server definitions ---------- */
-  // Klyro does not start or speak to MCP servers yet: this stores the
-  // definitions so the client can be built on top of them. Nothing here
-  // reports a server as connected.
 
-  listServers(): MCPServerState[] {
-    return this.getStore().get().servers.map((config) => ({
-      config,
-      enabled: config.enabled ?? false,
-      tools: [],
-      resources: [],
-      prompts: [],
-      lastError: null
-    }))
+  getServer(id: string): MCPServerConfig | undefined {
+    return this.getStore().get().servers.find((s) => s.id === id)
+  }
+
+  listServerConfigs(): MCPServerConfig[] {
+    return this.getStore().get().servers
+  }
+
+  async listServers(): Promise<MCPServerState[]> {
+    const { mcp } = await import('./mcp')
+    return mcp.states()
   }
 
   addServer(input: {
@@ -464,6 +448,12 @@ export class IntegrationsDomain {
         removed = true
       }
     })
+    try {
+      const { mcp } = require('./mcp')
+      mcp.kill(id)
+    } catch {
+      // Optional
+    }
     return removed
   }
 
@@ -477,6 +467,14 @@ export class IntegrationsDomain {
       }
     })
     if (!updated) return null
+    if (!enabled) {
+      try {
+        const { mcp } = require('./mcp')
+        mcp.kill(id)
+      } catch {
+        // Optional
+      }
+    }
     return {
       config: updated,
       enabled,
@@ -487,15 +485,13 @@ export class IntegrationsDomain {
     }
   }
 
-  /** Check that the configured command exists. Does not start a server. */
-  async testServer(id: string): Promise<{ ok: boolean; toolsCount: number; error?: string }> {
-    const server = this.getStore().get().servers.find((s) => s.id === id)
+  /** Connect to the server over stdio, verify handshake, and discover tools. */
+  async testServer(id: string): Promise<{ ok: boolean; toolsCount: number; tools?: MCPTool[]; error?: string }> {
+    const server = this.getServer(id)
     if (!server) return { ok: false, toolsCount: 0, error: 'Server not found' }
     if (!server.command) return { ok: false, toolsCount: 0, error: 'No command specified' }
-    if (!commandExists(server.command)) {
-      return { ok: false, toolsCount: 0, error: `Command not found on this machine: ${server.command}` }
-    }
-    return { ok: true, toolsCount: 0 }
+    const { mcp } = await import('./mcp')
+    return mcp.testServer(id)
   }
 }
 

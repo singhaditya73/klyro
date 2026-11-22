@@ -124,7 +124,7 @@ interface KlyroApi {
   mcpAddServer(input: { name: string; command: string; args?: string[]; env?: Record<string, string>; description?: string }): Promise<any>
   mcpRemoveServer(id: string): Promise<boolean>
   mcpToggleServer(id: string, enabled: boolean): Promise<any>
-  mcpTestServer(id: string): Promise<{ ok: boolean; toolsCount: number; error?: string }>
+  mcpTestServer(id: string): Promise<{ ok: boolean; toolsCount: number; tools?: any[]; error?: string }>
 
   integrationsGet(): Promise<any>
   integrationsUpdate(patch: any): Promise<any>

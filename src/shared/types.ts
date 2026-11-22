@@ -1107,7 +1107,7 @@ export interface KlyroApi {
   mcpAddServer(input: { name: string; command: string; args?: string[]; env?: Record<string, string>; description?: string }): Promise<MCPServerState>
   mcpRemoveServer(id: string): Promise<boolean>
   mcpToggleServer(id: string, enabled: boolean): Promise<MCPServerState | null>
-  mcpTestServer(id: string): Promise<{ ok: boolean; toolsCount: number; error?: string }>
+  mcpTestServer(id: string): Promise<{ ok: boolean; toolsCount: number; tools?: MCPTool[]; error?: string }>
 
   calendarGetStatus(): Promise<CalendarSyncStatus>
   calendarSetFeedUrl(url: string | null): Promise<CalendarSyncStatus>
