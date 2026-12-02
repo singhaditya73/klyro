@@ -48,7 +48,7 @@ export default function App() {
   const [route, navigate] = useHashRoute()
   const [navOpen, setNavOpen] = useState(false)
   // A narrow window turns the sidebar into a drawer.
-  const [narrow, setNarrow] = useState(() => window.innerWidth <= 980)
+  const [narrow, setNarrow] = useState(() => window.innerWidth <= 900)
   const [update, setUpdate] = useState<UpdateStatus | null>(null)
 
   // The sidebar is always visible, so it is the one place that can say "an
@@ -84,7 +84,7 @@ export default function App() {
   // The drawer follows the window: narrow means the sidebar slides away.
   useEffect(() => {
     const onResize = (): void => {
-      const next = window.innerWidth <= 980
+      const next = window.innerWidth <= 900
       setNarrow((current) => {
         if (current !== next) setNavOpen(false)
         return next
@@ -126,7 +126,10 @@ export default function App() {
       <aside className="sidebar" aria-label="Sections">
         <div className="sidebar__brand">
           <img src={KlyroMark} alt="" width={22} height={22} aria-hidden="true" />
-          <span className="sidebar__brand-name">Klyro</span>
+          <span className="sidebar__brand-text">
+            <span className="sidebar__brand-name">Klyro</span>
+            <span className="sidebar__brand-meta">Meeting assistant</span>
+          </span>
         </div>
 
         <div className="sidebar__group">

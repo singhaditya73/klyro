@@ -284,34 +284,26 @@ export function IntegrationsView(): React.ReactNode {
         icon={Blocks}
       />
 
-      {/* Primary Tabs */}
-      <div style={{ display: 'flex', gap: 10, marginBottom: 20 }}>
+      {/* Primary tabs */}
+      <div className="tabs" role="tablist" aria-label="Integration source">
         <button
-          className={`btn btn--sm ${activeTab === 'integrations' ? 'btn--primary' : 'btn--quiet'}`}
+          role="tab"
+          aria-selected={activeTab === 'integrations'}
+          className={`tab${activeTab === 'integrations' ? ' tab--active' : ''}`}
           onClick={() => setActiveTab('integrations')}
         >
           <Share2 className="icon icon--xs" aria-hidden="true" />
-          <span>Direct Integrations (Slack, CRM, Gmail)</span>
+          <span>Direct integrations</span>
         </button>
         <button
-          className={`btn btn--sm ${activeTab === 'mcp' ? 'btn--primary' : 'btn--quiet'}`}
+          role="tab"
+          aria-selected={activeTab === 'mcp'}
+          className={`tab${activeTab === 'mcp' ? ' tab--active' : ''}`}
           onClick={() => setActiveTab('mcp')}
         >
           <Server className="icon icon--xs" aria-hidden="true" />
-          <span>MCP Servers Hub</span>
-          <span
-            style={{
-              marginLeft: 6,
-              fontSize: 11,
-              background: configuredServersCount > 0 ? 'rgba(255,255,255,0.15)' : 'rgba(255,255,255,0.08)',
-              color: 'inherit',
-              padding: '1px 6px',
-              borderRadius: 999,
-              fontWeight: 600
-            }}
-          >
-            {configuredServersCount} configured
-          </span>
+          <span>MCP servers</span>
+          <span className="tab__count">{configuredServersCount}</span>
         </button>
       </div>
 
@@ -338,8 +330,8 @@ export function IntegrationsView(): React.ReactNode {
                     gap: 8,
                     padding: '10px 12px',
                     borderRadius: 'var(--radius-sm)',
-                    background: 'rgba(255, 99, 99, 0.1)',
-                    border: '1px solid rgba(255, 99, 99, 0.35)',
+                    background: 'rgba(208, 106, 87, 0.1)',
+                    border: '1px solid rgba(208, 106, 87, 0.35)',
                     fontSize: 12,
                     lineHeight: 1.5,
                     color: 'var(--text-primary)'
@@ -352,28 +344,12 @@ export function IntegrationsView(): React.ReactNode {
 
               {/* Calendar Sync Card */}
               <div
-                style={{
-                  padding: 18,
-                  borderRadius: 'var(--radius-md)',
-                  background: 'var(--surface-raised)',
-                  border: '1px solid var(--border-subtle)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 14
-                }}
+                className="panel"
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                     <div
-                      style={{
-                        width: 34,
-                        height: 34,
-                        borderRadius: 6,
-                        background: 'rgba(255, 255, 255, 0.05)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center'
-                      }}
+                      className="panel__mark"
                     >
                       <BrandIcon brand="google" size={20} />
                     </div>
@@ -387,7 +363,7 @@ export function IntegrationsView(): React.ReactNode {
                             fontSize: 10,
                             padding: '1px 6px',
                             borderRadius: 4,
-                            background: 'rgba(52, 211, 153, 0.15)',
+                            background: 'rgba(127, 168, 138, 0.15)',
                             color: 'var(--status-ok)',
                             fontWeight: 600
                           }}
@@ -409,15 +385,15 @@ export function IntegrationsView(): React.ReactNode {
                               display: 'inline-flex',
                               alignItems: 'center',
                               justifyContent: 'center',
-                              color: '#f97316',
-                              background: showIcalHelp ? 'rgba(249, 115, 22, 0.22)' : 'rgba(249, 115, 22, 0.1)',
-                              border: '1px solid rgba(249, 115, 22, 0.35)',
+                              color: '#c9a45c',
+                              background: showIcalHelp ? 'rgba(201, 164, 92, 0.22)' : 'rgba(201, 164, 92, 0.1)',
+                              border: '1px solid rgba(201, 164, 92, 0.35)',
                               cursor: 'pointer',
                               flexShrink: 0,
                               transition: 'all 0.15s ease'
                             }}
                           >
-                            <span style={{ fontSize: 9.5, fontWeight: 700, fontStyle: 'italic', fontFamily: 'Georgia, serif', lineHeight: 1, userSelect: 'none' }}>
+                            <span style={{ fontSize: 9.5, fontWeight: 700, fontStyle: 'italic', fontFamily: 'inherit', lineHeight: 1, userSelect: 'none' }}>
                               i
                             </span>
                           </button>
@@ -431,7 +407,7 @@ export function IntegrationsView(): React.ReactNode {
                                 zIndex: 100,
                                 width: 330,
                                 padding: '12px 14px',
-                                background: '#13151b',
+                                background: '#12100c',
                                 border: '1px solid var(--border-default)',
                                 borderRadius: 'var(--radius-md)',
                                 boxShadow: '0 12px 32px rgba(0, 0, 0, 0.7)',
@@ -475,15 +451,7 @@ export function IntegrationsView(): React.ReactNode {
                     placeholder="https://calendar.google.com/calendar/ical/.../basic.ics (or Outlook ICS link)"
                     value={calendarUrlInput}
                     onChange={(e) => setCalendarUrlInput(e.target.value)}
-                    style={{
-                      flex: 1,
-                      fontSize: 13,
-                      padding: '8px 12px',
-                      borderRadius: 'var(--radius-sm)',
-                      background: 'var(--surface-input)',
-                      border: '1px solid var(--border-subtle)',
-                      color: 'var(--text-primary)'
-                    }}
+                    className="field-input"
                   />
                   <button
                     className="btn btn--primary btn--sm"
@@ -508,8 +476,8 @@ export function IntegrationsView(): React.ReactNode {
                       gap: 8,
                       padding: '8px 12px',
                       borderRadius: 'var(--radius-sm)',
-                      background: calendarFeedback.ok ? 'rgba(52, 211, 153, 0.1)' : 'rgba(255, 99, 99, 0.1)',
-                      border: `1px solid ${calendarFeedback.ok ? 'rgba(52, 211, 153, 0.3)' : 'rgba(255, 99, 99, 0.35)'}`,
+                      background: calendarFeedback.ok ? 'rgba(127, 168, 138, 0.1)' : 'rgba(208, 106, 87, 0.1)',
+                      border: `1px solid ${calendarFeedback.ok ? 'rgba(127, 168, 138, 0.3)' : 'rgba(208, 106, 87, 0.35)'}`,
                       fontSize: 12,
                       color: 'var(--text-primary)',
                       alignItems: 'center'
@@ -527,28 +495,12 @@ export function IntegrationsView(): React.ReactNode {
 
               {/* Slack Integration Card */}
               <div
-                style={{
-                  padding: 16,
-                  borderRadius: 'var(--radius-md)',
-                  background: 'var(--surface-raised)',
-                  border: '1px solid var(--border-subtle)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 12
-                }}
+                className="panel"
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                     <div
-                      style={{
-                        width: 32,
-                        height: 32,
-                        borderRadius: 6,
-                        background: 'rgba(230, 231, 228, 0.08)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center'
-                      }}
+                      className="panel__mark"
                     >
                       <BrandIcon brand="slack" size={20} />
                     </div>
@@ -572,15 +524,7 @@ export function IntegrationsView(): React.ReactNode {
                     placeholder="https://hooks.slack.com/services/T.../B.../..."
                     value={integrations.slackWebhookUrl || ''}
                     onChange={(e) => setIntegrations({ ...integrations, slackWebhookUrl: e.target.value })}
-                    style={{
-                      flex: 1,
-                      fontSize: 13,
-                      padding: '8px 12px',
-                      borderRadius: 'var(--radius-sm)',
-                      background: 'var(--surface-input)',
-                      border: '1px solid var(--border-subtle)',
-                      color: 'var(--text-primary)'
-                    }}
+                    className="field-input"
                   />
                   <button
                     className="btn btn--quiet btn--sm"
@@ -612,28 +556,12 @@ export function IntegrationsView(): React.ReactNode {
 
               {/* CRM Webhook Card (Salesforce / HubSpot) */}
               <div
-                style={{
-                  padding: 16,
-                  borderRadius: 'var(--radius-md)',
-                  background: 'var(--surface-raised)',
-                  border: '1px solid var(--border-subtle)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 12
-                }}
+                className="panel"
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                     <div
-                      style={{
-                        width: 32,
-                        height: 32,
-                        borderRadius: 6,
-                        background: 'rgba(230, 231, 228, 0.08)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center'
-                      }}
+                      className="panel__mark"
                     >
                       <BrandIcon brand={integrations.crmType === 'salesforce' ? 'salesforce' : 'hubspot'} size={20} />
                     </div>
@@ -655,16 +583,7 @@ export function IntegrationsView(): React.ReactNode {
                   <select
                     value={integrations.crmType || 'hubspot'}
                     onChange={(e) => setIntegrations({ ...integrations, crmType: e.target.value as any })}
-                    style={{
-                      width: 140,
-                      flexShrink: 0,
-                      fontSize: 13,
-                      padding: '8px 10px',
-                      borderRadius: 'var(--radius-sm)',
-                      background: 'var(--surface-input)',
-                      border: '1px solid var(--border-subtle)',
-                      color: 'var(--text-primary)'
-                    }}
+                    className="field-input field-input--select"
                   >
                     <option value="hubspot">HubSpot</option>
                     <option value="salesforce">Salesforce</option>
@@ -676,16 +595,7 @@ export function IntegrationsView(): React.ReactNode {
                     placeholder="https://api.crm-endpoint.com/webhook/deals/..."
                     value={integrations.crmWebhookUrl || ''}
                     onChange={(e) => setIntegrations({ ...integrations, crmWebhookUrl: e.target.value })}
-                    style={{
-                      flex: 1,
-                      minWidth: 0,
-                      fontSize: 13,
-                      padding: '8px 12px',
-                      borderRadius: 'var(--radius-sm)',
-                      background: 'var(--surface-input)',
-                      border: '1px solid var(--border-subtle)',
-                      color: 'var(--text-primary)'
-                    }}
+                    className="field-input field-input--grow"
                   />
 
                   <button
@@ -719,28 +629,12 @@ export function IntegrationsView(): React.ReactNode {
 
               {/* Email / Gmail Card */}
               <div
-                style={{
-                  padding: 16,
-                  borderRadius: 'var(--radius-md)',
-                  background: 'var(--surface-raised)',
-                  border: '1px solid var(--border-subtle)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 12
-                }}
+                className="panel"
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                     <div
-                      style={{
-                        width: 32,
-                        height: 32,
-                        borderRadius: 6,
-                        background: 'rgba(230, 231, 228, 0.08)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center'
-                      }}
+                      className="panel__mark"
                     >
                       <Mail className="icon icon--sm" style={{ color: 'var(--accent)' }} />
                     </div>
@@ -761,15 +655,7 @@ export function IntegrationsView(): React.ReactNode {
                     placeholder="crm-inbox@company.com or executive-assistant@company.com"
                     value={integrations.gmailRecipient || ''}
                     onChange={(e) => setIntegrations({ ...integrations, gmailRecipient: e.target.value })}
-                    style={{
-                      flex: 1,
-                      fontSize: 13,
-                      padding: '8px 12px',
-                      borderRadius: 'var(--radius-sm)',
-                      background: 'var(--surface-input)',
-                      border: '1px solid var(--border-subtle)',
-                      color: 'var(--text-primary)'
-                    }}
+                    className="field-input"
                   />
                 </div>
               </div>
@@ -831,15 +717,7 @@ export function IntegrationsView(): React.ReactNode {
                   return (
                     <div
                       key={preset.name}
-                      style={{
-                        padding: 12,
-                        borderRadius: 'var(--radius-sm)',
-                        background: 'var(--surface-raised)',
-                        border: '1px solid var(--border-subtle)',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        gap: 8
-                      }}
+                      className="preset"
                     >
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -887,15 +765,7 @@ export function IntegrationsView(): React.ReactNode {
                   {servers.map((server) => (
                     <div
                       key={server.config.id}
-                      style={{
-                        padding: 14,
-                        borderRadius: 'var(--radius-md)',
-                        background: 'var(--surface-raised)',
-                        border: '1px solid var(--border-subtle)',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        gap: 10
-                      }}
+                      className="server-row"
                     >
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -977,7 +847,7 @@ export function IntegrationsView(): React.ReactNode {
                                 fontSize: 11,
                                 padding: '1px 6px',
                                 borderRadius: 4,
-                                background: 'rgba(230, 231, 228, 0.08)',
+                                background: 'rgba(237, 233, 224, 0.08)',
                                 color: 'var(--text-primary)',
                                 fontFamily: 'var(--font-mono)'
                               }}

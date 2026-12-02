@@ -35,3 +35,6 @@ usage.json
 resources/models/**/*.bin
 resources/models/**/*.onnx
 resources/models/**/*.txt
+
+# Impeccable local runtime cache
+.impeccable/hook.cache.json

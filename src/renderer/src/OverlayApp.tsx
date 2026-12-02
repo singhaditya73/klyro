@@ -2346,7 +2346,7 @@ export default function OverlayApp() {
                 >
                   <Activity
                     className="icon icon--xs"
-                    style={{ color: hesitationRadarOn ? '#10b981' : undefined }}
+                    style={{ color: hesitationRadarOn ? '#7fa88a' : undefined }}
                     aria-hidden="true"
                   />
                   <span>{hesitationRadarOn ? 'Radar Active' : 'Pacing Radar'}</span>
@@ -2420,7 +2420,7 @@ export default function OverlayApp() {
                       className={`overlay__intelligence-tab ${deckTab === 'battlecard' ? 'overlay__intelligence-tab--active' : ''}`}
                       onClick={() => setDeckTab('battlecard')}
                     >
-                      <ShieldAlert className="icon icon--xs" style={{ color: '#eab308' }} />
+                      <ShieldAlert className="icon icon--xs" style={{ color: '#d2a35c' }} />
                       <span>{activeBattlecard.battlecard.title}</span>
                     </button>
                   )}
@@ -2430,7 +2430,7 @@ export default function OverlayApp() {
                       className={`overlay__intelligence-tab ${deckTab === 'catchup' ? 'overlay__intelligence-tab--active' : ''}`}
                       onClick={() => setDeckTab('catchup')}
                     >
-                      <Zap className="icon icon--xs" style={{ color: '#f97316' }} />
+                      <Zap className="icon icon--xs" style={{ color: '#c9a45c' }} />
                       <span>Catch-up</span>
                     </button>
                   )}
@@ -2445,10 +2445,10 @@ export default function OverlayApp() {
                         style={{
                           color:
                             liveHesitation.level === 'hesitant'
-                              ? '#f97316'
+                              ? '#c9a45c'
                               : liveHesitation.level === 'guarded'
-                                ? '#eab308'
-                                : '#10b981'
+                                ? '#d2a35c'
+                                : '#7fa88a'
                         }}
                       />
                       <span>Pacing ({liveHesitation.score}%)</span>
@@ -2460,7 +2460,7 @@ export default function OverlayApp() {
                       className={`overlay__intelligence-tab ${deckTab === 'agenda' ? 'overlay__intelligence-tab--active' : ''}`}
                       onClick={() => setDeckTab('agenda')}
                     >
-                      <Calendar className="icon icon--xs" style={{ color: '#fb923c' }} />
+                      <Calendar className="icon icon--xs" style={{ color: '#ddb874' }} />
                       <span>Agenda ({agendaItems.filter((i) => i.addressed).length}/{agendaItems.length})</span>
                     </button>
                   )}

@@ -273,7 +273,7 @@ export function AudioDeviceMeter(): React.JSX.Element {
             style={{
               height: '100%',
               width: `${meterPercent}%`,
-              background: 'linear-gradient(90deg, #10b981 0%, #10b981 65%, #f59e0b 85%, #f97316 100%)',
+              background: 'linear-gradient(90deg, #7fa88a 0%, #7fa88a 65%, #d2a35c 85%, #c9a45c 100%)',
               transition: 'width 60ms linear'
             }}
           />
@@ -286,8 +286,8 @@ export function AudioDeviceMeter(): React.JSX.Element {
                 bottom: 0,
                 left: `calc(${peakPercent}% - 2px)`,
                 width: 2,
-                background: '#ffffff',
-                boxShadow: '0 0 4px #ffffff',
+                background: '#ede9e0',
+                boxShadow: '0 0 4px #ede9e0',
                 transition: 'left 120ms ease-out'
               }}
             />

@@ -128,13 +128,13 @@ export function createMainWindow(options: { show?: boolean } = {}): BrowserWindo
     autoHideMenuBar: true,
     titleBarStyle: process.platform === 'darwin' ? 'hiddenInset' : process.platform === 'win32' ? 'hidden' : 'default',
     titleBarOverlay: process.platform === 'win32' ? {
-      color: '#111111',
-      symbolColor: '#a0a0a0',
+      color: '#0b0a08',
+      symbolColor: '#a8a296',
       height: 36
     } : false,
     trafficLightPosition: { x: 16, y: 16 },
     icon: nativeImage.createFromDataURL(KLYRO_ICON_DATA_URL),
-    backgroundColor: '#111111',
+    backgroundColor: '#0b0a08',
     webPreferences: baseWebPreferences()
   })
   mainWindow.removeMenu()

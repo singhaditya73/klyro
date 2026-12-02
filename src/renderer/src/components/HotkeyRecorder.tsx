@@ -184,8 +184,8 @@ export function HotkeyRecorder({
         flexDirection: 'column',
         gap: 10,
         padding: '14px 16px',
-        background: isRecording ? 'rgba(249, 115, 22, 0.05)' : 'rgba(255, 255, 255, 0.02)',
-        border: isRecording ? '1px solid var(--accent, #f97316)' : '1px solid rgba(255, 255, 255, 0.07)',
+        background: isRecording ? 'rgba(201, 164, 92, 0.05)' : 'rgba(237, 233, 224, 0.02)',
+        border: isRecording ? '1px solid var(--accent, #c9a45c)' : '1px solid rgba(237, 233, 224, 0.07)',
         borderRadius: 8,
         transition: 'all 0.15s ease'
       }}
@@ -193,7 +193,7 @@ export function HotkeyRecorder({
       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-primary, #ffffff)' }}>{label}</span>
+            <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-primary, #ede9e0)' }}>{label}</span>
             {value ? (
               isRegistered ? (
                 <span
@@ -205,9 +205,9 @@ export function HotkeyRecorder({
                     fontWeight: 600,
                     padding: '1px 7px',
                     borderRadius: 9999,
-                    background: 'rgba(34, 197, 94, 0.12)',
-                    color: '#4ade80',
-                    border: '1px solid rgba(34, 197, 94, 0.25)'
+                    background: 'rgba(127, 168, 138, 0.12)',
+                    color: '#7fa88a',
+                    border: '1px solid rgba(127, 168, 138, 0.25)'
                   }}
                 >
                   <CheckCircle2 style={{ width: 10, height: 10 }} /> Active
@@ -222,9 +222,9 @@ export function HotkeyRecorder({
                     fontWeight: 600,
                     padding: '1px 7px',
                     borderRadius: 9999,
-                    background: 'rgba(239, 68, 68, 0.12)',
-                    color: '#f87171',
-                    border: '1px solid rgba(239, 68, 68, 0.25)'
+                    background: 'rgba(208, 106, 87, 0.12)',
+                    color: '#d06a57',
+                    border: '1px solid rgba(208, 106, 87, 0.25)'
                   }}
                   title="This shortcut could not be registered by the system. Another running application or your window manager might be using it."
                 >
@@ -240,9 +240,9 @@ export function HotkeyRecorder({
                   fontWeight: 600,
                   padding: '1px 7px',
                   borderRadius: 9999,
-                  background: 'rgba(255, 255, 255, 0.05)',
-                  color: 'var(--text-muted, #888888)',
-                  border: '1px solid rgba(255, 255, 255, 0.1)'
+                  background: 'rgba(237, 233, 224, 0.05)',
+                  color: 'var(--text-muted, #8b8578)',
+                  border: '1px solid rgba(237, 233, 224, 0.1)'
                 }}
               >
                 Disabled
@@ -250,7 +250,7 @@ export function HotkeyRecorder({
             )}
           </div>
           {description && (
-            <p style={{ margin: 0, fontSize: 12, color: 'var(--text-muted, #888888)', lineHeight: 1.4 }}>
+            <p style={{ margin: 0, fontSize: 12, color: 'var(--text-muted, #8b8578)', lineHeight: 1.4 }}>
               {description}
             </p>
           )}
@@ -276,7 +276,7 @@ export function HotkeyRecorder({
               className="btn btn--quiet btn--xs"
               onClick={() => onChange('')}
               title="Disable shortcut"
-              style={{ padding: '4px 6px', color: 'var(--text-muted, #888888)' }}
+              style={{ padding: '4px 6px', color: 'var(--text-muted, #8b8578)' }}
             >
               <X style={{ width: 12, height: 12 }} />
             </button>
@@ -296,7 +296,7 @@ export function HotkeyRecorder({
             minHeight: 34,
             padding: '4px 10px',
             background: isRecording ? 'rgba(0, 0, 0, 0.4)' : 'rgba(0, 0, 0, 0.25)',
-            border: isRecording ? '1px dashed var(--accent, #f97316)' : '1px solid rgba(255, 255, 255, 0.1)',
+            border: isRecording ? '1px dashed var(--accent, #c9a45c)' : '1px solid rgba(237, 233, 224, 0.1)',
             borderRadius: 6,
             cursor: 'pointer',
             outline: 'none',
@@ -311,11 +311,11 @@ export function HotkeyRecorder({
                   width: 8,
                   height: 8,
                   borderRadius: '50%',
-                  background: 'var(--accent, #f97316)',
+                  background: 'var(--accent, #c9a45c)',
                   animation: 'pulse 1.2s infinite'
                 }}
               />
-              <span style={{ fontSize: 12, color: 'var(--accent, #f97316)', fontWeight: 550 }}>
+              <span style={{ fontSize: 12, color: 'var(--accent, #c9a45c)', fontWeight: 550 }}>
                 {activeModifiers.length > 0 ? (
                   <span style={{ display: 'inline-flex', gap: 4, alignItems: 'center' }}>
                     {activeModifiers.map((mod) => (
@@ -335,12 +335,12 @@ export function HotkeyRecorder({
                   {k}
                 </kbd>
               ))}
-              <span style={{ fontSize: 11, color: 'var(--text-muted, #777)', marginLeft: 6 }}>
+              <span style={{ fontSize: 11, color: 'var(--text-muted)', marginLeft: 6 }}>
                 (Click to change)
               </span>
             </div>
           ) : (
-            <span style={{ fontSize: 12, color: 'var(--text-muted, #777)' }}>
+            <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>
               No shortcut set — click to assign
             </span>
           )}

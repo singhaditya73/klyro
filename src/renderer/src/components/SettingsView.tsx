@@ -72,15 +72,15 @@ function UsageSection(): React.ReactNode {
         <>
           {/* Top KPI Summary Metrics Cards */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 10, marginBottom: 16 }}>
-            <div style={{ background: 'var(--bg-surface-elevated, #161922)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-md)', padding: '12px 14px' }}>
+            <div style={{ background: 'var(--surface-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-md)', padding: '12px 14px' }}>
               <div style={{ fontSize: 11, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Estimated Spend</div>
-              <div style={{ fontSize: 20, fontWeight: 700, color: totalSpend > 0 ? '#f97316' : 'var(--text-primary)', marginTop: 4 }}>
+              <div style={{ fontSize: 20, fontWeight: 700, color: totalSpend > 0 ? '#c9a45c' : 'var(--text-primary)', marginTop: 4 }}>
                 ${totalSpend.toFixed(3)}
               </div>
               <div style={{ fontSize: 11, color: 'var(--text-disabled)', marginTop: 2 }}>USD BYOK usage</div>
             </div>
 
-            <div style={{ background: 'var(--bg-surface-elevated, #161922)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-md)', padding: '12px 14px' }}>
+            <div style={{ background: 'var(--surface-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-md)', padding: '12px 14px' }}>
               <div style={{ fontSize: 11, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Total Tokens</div>
               <div style={{ fontSize: 20, fontWeight: 700, color: 'var(--text-primary)', marginTop: 4 }}>
                 {totalTokens > 1000 ? `${(totalTokens / 1000).toFixed(1)}k` : totalTokens}
@@ -88,7 +88,7 @@ function UsageSection(): React.ReactNode {
               <div style={{ fontSize: 11, color: 'var(--text-disabled)', marginTop: 2 }}>{Math.round(totalIn / 1000)}k in · {Math.round(totalOut / 1000)}k out</div>
             </div>
 
-            <div style={{ background: 'var(--bg-surface-elevated, #161922)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-md)', padding: '12px 14px' }}>
+            <div style={{ background: 'var(--surface-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-md)', padding: '12px 14px' }}>
               <div style={{ fontSize: 11, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Invocations</div>
               <div style={{ fontSize: 20, fontWeight: 700, color: 'var(--text-primary)', marginTop: 4 }}>
                 {totalRequests}
@@ -110,7 +110,7 @@ function UsageSection(): React.ReactNode {
                       {isFree ? (
                         <Badge tone="ok">100% Free / Local</Badge>
                       ) : (
-                        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700, color: '#f97316' }}>
+                        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700, color: '#c9a45c' }}>
                           ${spend.toFixed(4)}
                         </span>
                       )}

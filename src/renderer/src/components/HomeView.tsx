@@ -4,7 +4,6 @@ import {
   Brain,
   CircleDollarSign,
   Clock,
-  Coins,
   Cpu,
   FileText,
   Keyboard,
@@ -219,7 +218,7 @@ export function HomeView({ onNavigate }: { onNavigate: (route: Route) => void })
     <>
       <PageHeader
         title="Klyro"
-        description="Your meeting assistant. It answers about the screen or the conversation, in place, using the models you already have."
+        description="A meeting assistant that answers in place, with the models you already have. Press the hotkey when a question lands."
       />
 
       {error && (
@@ -228,166 +227,146 @@ export function HomeView({ onNavigate }: { onNavigate: (route: Route) => void })
         </div>
       )}
 
-      {/* Ready to Answer Hero Card */}
-      <Group>
-        <div
-          style={{
-            padding: '20px 8px 18px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 20,
-            flexWrap: 'wrap'
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 16, flex: 1, minWidth: 280 }}>
-            <div
-              style={{
-                width: 44,
-                height: 44,
-                borderRadius: 'var(--radius-md)',
-                background: 'rgba(249, 115, 22, 0.12)',
-                border: '1px solid rgba(249, 115, 22, 0.25)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#fb923c',
-                flexShrink: 0
-              }}
-            >
-              <Zap className="icon icon--md" aria-hidden="true" />
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, flex: 1 }}>
-              {/* Header Title Row */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                <span style={{ fontSize: 16, fontWeight: 600, color: 'var(--text-primary)', letterSpacing: '-0.01em' }}>
-                  Ready to answer
-                </span>
-                {activeState && (
-                  <Badge tone={activeState.tone === 'ok' ? 'ok' : activeState.tone === 'warn' ? 'warn' : 'idle'}>
-                    <StatusDot state={activeState.tone === 'ok' ? 'ok' : activeState.tone === 'warn' ? 'warn' : 'idle'} />
-                    {activeState.label}
-                  </Badge>
-                )}
-                {data?.activeProviderIsLocal ? (
-                  <span
-                    style={{
-                      fontSize: 11,
-                      padding: '2px 8px',
-                      borderRadius: 12,
-                      background: 'rgba(52, 211, 153, 0.12)',
-                      color: 'var(--status-ok)',
-                      fontWeight: 500,
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: 4
-                    }}
-                  >
-                    <ShieldCheck className="icon icon--2xs" aria-hidden="true" />
-                    100% Local · Air-gapped
-                  </span>
-                ) : (
-                  <span
-                    style={{
-                      fontSize: 11,
-                      padding: '2px 8px',
-                      borderRadius: 12,
-                      background: 'rgba(255, 255, 255, 0.06)',
-                      color: 'var(--text-muted)',
-                      fontWeight: 500
-                    }}
-                  >
-                    Remote API Stream
-                  </span>
-                )}
-              </div>
-
-              {/* Active Model / Provider Specs */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                <span style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
-                  Active provider: <strong style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{active ? active.label : 'None configured'}</strong>
-                </span>
-                {activeModel && (
-                  <span
-                    style={{
-                      fontSize: 11,
-                      fontFamily: 'var(--font-mono, monospace)',
-                      padding: '2px 7px',
-                      borderRadius: 4,
-                      background: 'var(--surface-hover)',
-                      border: '1px solid var(--border-subtle)',
-                      color: 'var(--text-secondary)'
-                    }}
-                  >
-                    {activeModel}
-                  </span>
-                )}
-              </div>
-
-              {/* Shortcut Banner */}
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 8,
-                  marginTop: 2,
-                  color: 'var(--text-muted)',
-                  fontSize: 12
-                }}
-              >
-                <Keyboard className="icon icon--xs" style={{ color: 'var(--text-disabled)', flexShrink: 0 }} aria-hidden="true" />
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, flexWrap: 'wrap' }}>
-                  Press
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                    {formattedKeys.map((k, i) => (
-                      <span key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                        {i > 0 && <span style={{ color: 'var(--text-disabled)', fontSize: 11 }}>+</span>}
-                        <kbd className="kbd" style={{ minWidth: 20, textAlign: 'center', padding: '2px 6px' }}>{k}</kbd>
-                      </span>
-                    ))}
-                  </span>
-                  to toggle the HUD anywhere on your desktop
-                </span>
-              </div>
-            </div>
+      {/* The readiness register: the one thing this page must say. */}
+      <section className="console" aria-label="Assistant status">
+        <div className="console__main">
+          <div className="console__state-row">
+            <span
+              className={`console__led${activeState?.tone === 'ok' ? ' console__led--live' : ''}`}
+              aria-hidden="true"
+            />
+            <span className="console__state">Ready to answer</span>
+            {activeState && (
+              <Badge tone={activeState.tone === 'ok' ? 'ok' : activeState.tone === 'warn' ? 'warn' : 'idle'}>
+                <StatusDot state={activeState.tone === 'ok' ? 'ok' : activeState.tone === 'warn' ? 'warn' : 'idle'} />
+                {activeState.label}
+              </Badge>
+            )}
+            <span className="console__origin">
+              {data?.activeProviderIsLocal ? (
+                <>
+                  <ShieldCheck className="icon icon--2xs" aria-hidden="true" />
+                  On this machine
+                </>
+              ) : (
+                'Remote stream'
+              )}
+            </span>
           </div>
 
-          {/* Quick Actions */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, alignSelf: 'center' }}>
-            <button className="btn btn--primary" onClick={() => void window.klyro.toggleOverlay?.()}>
-              <Zap className="icon icon--xs" aria-hidden="true" />
-              <span>Quick ask</span>
-            </button>
-            <button className="btn" onClick={() => onNavigate('models')}>
-              <Cpu className="icon icon--xs" aria-hidden="true" />
-              <span>Change model</span>
-            </button>
+          <div className="console__model-row">
+            <span className="console__provider">{active ? active.label : 'No provider configured'}</span>
+            {activeModel && <code className="console__model">{activeModel}</code>}
+          </div>
+
+          <div className="console__shortcut">
+            <Keyboard className="icon icon--xs" aria-hidden="true" />
+            <span className="console__shortcut-label">Summon with</span>
+            <span className="console__keys">
+              {formattedKeys.map((key, index) => (
+                <span key={index} className="console__key">
+                  {index > 0 && <span className="console__plus">+</span>}
+                  <kbd className="kbd">{key}</kbd>
+                </span>
+              ))}
+            </span>
+            <span className="console__shortcut-tail">from anywhere on the desktop</span>
           </div>
         </div>
-      </Group>
+
+        <div className="console__actions">
+          <button className="btn btn--primary console__ask" onClick={() => void window.klyro.toggleOverlay?.()}>
+            <Zap className="icon icon--xs" aria-hidden="true" />
+            <span>Quick ask</span>
+          </button>
+          <button className="btn" onClick={() => onNavigate('models')}>
+            <Cpu className="icon icon--xs" aria-hidden="true" />
+            <span>Change model</span>
+          </button>
+        </div>
+      </section>
 
       {nothingConfigured && !error && (
-        <Group
-          title="One step to go"
-          description="Klyro answers with a model you already pay for. Connect one — a local server, an agent CLI, or a hosted key — and the overlay is ready."
-        >
-          <div className="row row--wrap" style={{ gap: 8 }}>
+        <section className="setup">
+          <div>
+            <div className="setup__title">One step to go</div>
+            <p className="setup__text">
+              Klyro answers with a model you already pay for. Connect a local server, an agent CLI, or a hosted
+              key, and the overlay is ready.
+            </p>
+          </div>
+          <div className="setup__actions">
             <button className="btn btn--primary" onClick={() => onNavigate('models')}>
               <Cpu className="icon icon--sm" aria-hidden="true" />
               <span>Connect a model</span>
             </button>
-            <button className="btn btn--ghost" onClick={() => onNavigate('knowledge')}>
+            <button className="btn" onClick={() => onNavigate('knowledge')}>
               <Brain className="icon icon--sm" aria-hidden="true" />
               <span>Teach it something</span>
             </button>
           </div>
-        </Group>
+        </section>
       )}
 
-      {/* Split Dashboard Columns: Left = Connected + What Klyro knows | Right = Token Expenses + Recent activity */}
-      <div className="split" style={{ marginTop: 16 }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+      {/* Measured usage, as a ruled register rather than three cards. */}
+      <section className="register" aria-label="Measured usage">
+        <div className="register__head">
+          <div className="register__title">
+            <CircleDollarSign className="icon icon--sm" aria-hidden="true" />
+            <span>Measured usage</span>
+          </div>
+          <button className="btn btn--quiet btn--sm" onClick={() => onNavigate('settings')}>
+            <span>Open ledger</span>
+            <ArrowUpRight className="icon icon--2xs" aria-hidden="true" />
+          </button>
+        </div>
+        <div className="register__grid">
+          <div className="register__item">
+            <div className="register__label">Spend</div>
+            <div className={`register__value${totalSpend > 0 ? ' register__value--accent' : ''}`}>
+              {formatSpend(totalSpend)}
+            </div>
+            <div className="register__note">{totalSpend > 0 ? 'Across your API keys' : 'Free or local'}</div>
+          </div>
+          <div className="register__item">
+            <div className="register__label">Tokens</div>
+            <div className="register__value">{formatTokens(totalTokens)}</div>
+            <div className="register__note">
+              {Math.round(totalInTokens / 1000)}k in · {Math.round(totalOutTokens / 1000)}k out
+            </div>
+          </div>
+          <div className="register__item">
+            <div className="register__label">Requests</div>
+            <div className="register__value">{totalRequests}</div>
+            <div className="register__note">Recorded answers</div>
+          </div>
+          <div className="register__item register__item--wide">
+            <div className="register__label">By provider</div>
+            {usageRows.length > 0 ? (
+              <div className="register__breakdown">
+                {usageRows.slice(0, 3).map((row) => {
+                  const spend = row.estimatedSpendUsd || 0
+                  const isLocal = isLocalProvider(row.provider)
+                  const label = row.provider.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+                  return (
+                    <span key={row.provider} className="register__provider">
+                      <span className="register__provider-name">{label}</span>
+                      <span className="register__provider-value">
+                        {spend > 0 ? formatSpend(spend) : isLocal ? 'Local' : 'Free'}
+                      </span>
+                    </span>
+                  )
+                })}
+              </div>
+            ) : (
+              <div className="register__note">No spend recorded yet.</div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <div className="split split--dashboard">
+        <div className="stack" style={{ gap: 26 }}>
           <Group
             title="Connected"
             description={
@@ -395,7 +374,6 @@ export function HomeView({ onNavigate }: { onNavigate: (route: Route) => void })
                 ? 'Nothing is connected yet.'
                 : `${hostedCount} hosted · ${localCount} on this machine`
             }
-            icon={Cpu}
             flush
           >
             {providers.length === 0 ? (
@@ -414,7 +392,7 @@ export function HomeView({ onNavigate }: { onNavigate: (route: Route) => void })
                       onClick={() => onNavigate('models')}
                     >
                       <StatusDot state={state.tone === 'ok' ? 'ok' : state.tone === 'warn' ? 'warn' : 'idle'} title={state.label} />
-                      <BrandIcon brand={provider.id} size={18} />
+                      <BrandIcon brand={provider.id} size={17} />
                       <div className="list__main">
                         <div className="list__title">
                           {provider.label}
@@ -437,14 +415,14 @@ export function HomeView({ onNavigate }: { onNavigate: (route: Route) => void })
                       </div>
                       <div className="list__meta">Add a key, or use a local server or an agent CLI</div>
                     </div>
+                    <ArrowUpRight className="icon icon--xs" style={{ color: 'var(--text-disabled)' }} aria-hidden="true" />
                   </button>
                 )}
               </div>
             )}
           </Group>
 
-          {/* What Klyro knows (swapped to left column) */}
-          <Group title="What Klyro knows" description="Kept on this machine." icon={Brain} flush>
+          <Group title="What Klyro knows" description="Kept on this machine, cited only when relevant." flush>
             <div className="list">
               <div className="list__row">
                 <MessageSquare className="icon icon--sm" style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
@@ -452,9 +430,7 @@ export function HomeView({ onNavigate }: { onNavigate: (route: Route) => void })
                   <div className="list__title">Memories</div>
                   <div className="list__meta">Facts you asked it to remember</div>
                 </div>
-                <div className="list__actions">
-                  <span className="pill">{data?.memories ?? 0}</span>
-                </div>
+                <span className="count">{data?.memories ?? 0}</span>
               </div>
               <div className="list__row">
                 <FileText className="icon icon--sm" style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
@@ -462,9 +438,7 @@ export function HomeView({ onNavigate }: { onNavigate: (route: Route) => void })
                   <div className="list__title">Documents</div>
                   <div className="list__meta">Indexed locally, cited when relevant</div>
                 </div>
-                <div className="list__actions">
-                  <span className="pill">{data?.documents ?? 0}</span>
-                </div>
+                <span className="count">{data?.documents ?? 0}</span>
               </div>
               <div className="list__row">
                 <Clock className="icon icon--sm" style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
@@ -476,162 +450,14 @@ export function HomeView({ onNavigate }: { onNavigate: (route: Route) => void })
                       : 'Interviews and transcripts'}
                   </div>
                 </div>
-                <div className="list__actions">
-                  <span className="pill">{data?.interviews ?? 0}</span>
-                </div>
+                <span className="count">{data?.interviews ?? 0}</span>
               </div>
             </div>
           </Group>
         </div>
 
-        {/* Right Column: Token Expenses & Spend + Recent activity */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          {/* Token Expenses & Spend Card */}
-          <Group
-            title="Token Expenses & Spend"
-            description="API consumption and estimated spend measured locally on your machine."
-            icon={CircleDollarSign}
-            flush
-            actions={
-              <button
-                className="btn btn--sm btn--quiet"
-                onClick={() => onNavigate('settings')}
-                title="View full ledger in Settings"
-                style={{ fontSize: 11, padding: '4px 8px' }}
-              >
-                <span>View ledger</span>
-                <ArrowUpRight className="icon icon--2xs" aria-hidden="true" />
-              </button>
-            }
-          >
-            {/* Top KPI Metrics */}
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(3, 1fr)',
-                gap: 8,
-                padding: '12px 14px',
-                background: 'var(--surface-sunken)',
-                borderBottom: '1px solid var(--border-subtle)'
-              }}
-            >
-              <div>
-                <div style={{ fontSize: 10, fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                  Spend
-                </div>
-                <div
-                  style={{
-                    fontSize: 16,
-                    fontWeight: 700,
-                    color: totalSpend > 0 ? '#f97316' : 'var(--text-primary)',
-                    fontVariantNumeric: 'tabular-nums',
-                    marginTop: 3
-                  }}
-                >
-                  {formatSpend(totalSpend)}
-                </div>
-                <div style={{ fontSize: 10, color: 'var(--text-disabled)', marginTop: 2 }}>
-                  {totalSpend > 0 ? 'BYOK keys' : '100% Free / Local'}
-                </div>
-              </div>
-
-              <div>
-                <div style={{ fontSize: 10, fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                  Tokens
-                </div>
-                <div
-                  style={{
-                    fontSize: 16,
-                    fontWeight: 700,
-                    color: 'var(--text-primary)',
-                    fontVariantNumeric: 'tabular-nums',
-                    marginTop: 3
-                  }}
-                >
-                  {formatTokens(totalTokens)}
-                </div>
-                <div style={{ fontSize: 10, color: 'var(--text-disabled)', marginTop: 2 }}>
-                  {Math.round(totalInTokens / 1000)}k in · {Math.round(totalOutTokens / 1000)}k out
-                </div>
-              </div>
-
-              <div>
-                <div style={{ fontSize: 10, fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                  Requests
-                </div>
-                <div
-                  style={{
-                    fontSize: 16,
-                    fontWeight: 700,
-                    color: 'var(--text-primary)',
-                    fontVariantNumeric: 'tabular-nums',
-                    marginTop: 3
-                  }}
-                >
-                  {totalRequests}
-                </div>
-                <div style={{ fontSize: 10, color: 'var(--text-disabled)', marginTop: 2 }}>
-                  API calls
-                </div>
-              </div>
-            </div>
-
-            {/* Provider usage breakdown or clean empty state */}
-            {usageRows.length > 0 ? (
-              <div className="list">
-                {usageRows.slice(0, 4).map((row) => {
-                  const spend = row.estimatedSpendUsd || 0
-                  const isLocal = isLocalProvider(row.provider)
-                  const label = row.provider.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
-                  return (
-                    <div key={row.provider} className="list__row" style={{ padding: '8px 14px' }}>
-                      <div className="list__main">
-                        <div className="row" style={{ alignItems: 'center', gap: 6 }}>
-                          <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-primary)' }}>{label}</span>
-                          {isLocal ? (
-                            <Badge tone="ok">Local</Badge>
-                          ) : (
-                            <Badge tone="idle">Metered</Badge>
-                          )}
-                        </div>
-                        <div className="list__meta" style={{ fontSize: 11 }}>
-                          {row.requests} query{row.requests === 1 ? '' : 's'} · {formatTokens(row.totalTokens)} tokens
-                        </div>
-                      </div>
-                      <div className="list__actions" style={{ textAlign: 'right' }}>
-                        <span style={{ fontSize: 12, fontWeight: 600, fontVariantNumeric: 'tabular-nums', color: spend > 0 ? '#f97316' : 'var(--text-muted)' }}>
-                          {spend > 0 ? formatSpend(spend) : 'Free'}
-                        </span>
-                      </div>
-                    </div>
-                  )
-                })}
-              </div>
-            ) : (
-              <div
-                style={{
-                  padding: '16px 14px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 12,
-                  color: 'var(--text-muted)',
-                  fontSize: 12
-                }}
-              >
-                <Coins className="icon icon--sm" style={{ color: 'var(--text-disabled)', flexShrink: 0 }} aria-hidden="true" />
-                <span>
-                  No token costs recorded yet. Every query through your connected models logs token consumption here.
-                </span>
-              </div>
-            )}
-          </Group>
-
-          <Group
-            title="Recent activity"
-            description="Only what Klyro kept, and only while history is on."
-            icon={Clock}
-            flush
-          >
+        <div className="stack" style={{ gap: 26 }}>
+          <Group title="Recent activity" description="Only what Klyro kept, and only while history is on." flush>
             {sessions === null ? (
               <div className="list">
                 <Loading label="Reading the history…" />
@@ -666,10 +492,28 @@ export function HomeView({ onNavigate }: { onNavigate: (route: Route) => void })
                         {session.questionCount} answered
                       </div>
                     </div>
+                    <ArrowUpRight className="icon icon--xs" style={{ color: 'var(--text-disabled)' }} aria-hidden="true" />
                   </button>
                 ))}
               </div>
             )}
+          </Group>
+
+          <Group title="Privacy" description="What leaves this machine is measured, not assumed.">
+            <div className="readout">
+              <div className="readout__row">
+                <span>Active route</span>
+                <strong>{data?.activeProviderIsLocal ? 'Local only' : 'Remote provider'}</strong>
+              </div>
+              <div className="readout__row">
+                <span>History</span>
+                <strong>{data?.interviews ? 'Kept locally' : 'Off'}</strong>
+              </div>
+              <button className="btn btn--quiet btn--sm readout__link" onClick={() => onNavigate('privacy')}>
+                <ShieldCheck className="icon icon--xs" aria-hidden="true" />
+                <span>Review privacy controls</span>
+              </button>
+            </div>
           </Group>
         </div>
       </div>

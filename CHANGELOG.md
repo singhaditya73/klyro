@@ -2,6 +2,24 @@
 
 All notable changes to Klyro are recorded here. Versions follow [SemVer](https://semver.org/).
 
+## [0.9.37] — 2026-12-02
+
+Full control-panel and overlay redesign: the Quiet Instrument design system.
+
+### Changed
+- **New visual world.** Warm graphite ground, bone type, hairline rules, and a single muted brass signal replace the orange accent, glow gradients, and rounded-card dashboard across the shell, all seven control-panel views, the overlay HUD, modals, and the first-run tour.
+- **Registers instead of cards.** Sections are ruled registers with stamped labels and mono measurements; cards are reserved for the readiness console and discrete provider items.
+- **Rebuilt Home.** A readiness console (live state, provider, model id, physical-key shortcut, Quick ask), a measured-usage register, and two quiet columns for connected providers, knowledge, history, and privacy.
+- **Integrations & MCP** now read as hairline panels with underline tabs, tokenized fields, and ruled preset/server rows.
+- **Typography and motion.** Inter carries UI voice; JetBrains Mono is reserved for measurements. Active navigation is a brass dot, tabs are underlined text, and bounce easing is gone.
+
+### Added
+- `PRODUCT.md`, `DESIGN.md`, and the Impeccable design-system sidecar documenting the palette, type ramp, elevation, and component rules.
+
+### Fixed
+- Settings panels referenced a nonexistent `--bg-surface-elevated` token and fell back to a cool grey.
+- Window background and titlebar now match the warm app ground.
+
 ## [0.9.34] — 2026-11-22
 
 Permanent Dark Mode Lock across all windows and platforms.

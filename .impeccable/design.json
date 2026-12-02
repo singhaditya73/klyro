@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T00:00:00.000Z",
+  "title": "Design System: Klyro",
+  "extensions": {
+    "colorMeta": {
+      "app-background": {
+        "role": "neutral",
+        "displayName": "Warm Graphite",
+        "canonical": "oklch(14.5% 0.0048 85.9)",
+        "tonalRamp": [
+          "#090806",
+          "#0b0a08",
+          "#0e0d0a",
+          "#12100c",
+          "#161410",
+          "#1b1813"
+        ]
+      },
+      "text-primary": {
+        "role": "neutral",
+        "displayName": "Bone Paper",
+        "canonical": "oklch(93.5% 0.0128 86.8)",
+        "tonalRamp": [
+          "#575248",
+          "#7c766a",
+          "#a8a296",
+          "#ede9e0",
+          "#f3eee2"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Muted Brass",
+        "canonical": "oklch(73.7% 0.1007 82.7)",
+        "tonalRamp": [
+          "#a37f36",
+          "#b8913f",
+          "#c9a45c",
+          "#d2a35c",
+          "#ddb874",
+          "#e3c78f"
+        ]
+      },
+      "success": {
+        "role": "success",
+        "displayName": "Sage",
+        "canonical": "oklch(69.3% 0.0625 152.9)",
+        "tonalRamp": [
+          "#5f8269",
+          "#7fa88a",
+          "#95be9f",
+          "#a8c9b1"
+        ]
+      },
+      "danger": {
+        "role": "danger",
+        "displayName": "Rust",
+        "canonical": "oklch(64.0% 0.1329 31.9)",
+        "tonalRamp": [
+          "#a95243",
+          "#d06a57",
+          "#e0836f"
+        ]
+      },
+      "warning": {
+        "role": "warning",
+        "displayName": "Brass Amber",
+        "canonical": "oklch(74.4% 0.1049 76.3)",
+        "tonalRamp": [
+          "#b8913f",
+          "#d2a35c",
+          "#ddb874"
+        ]
+      },
+      "shade": {
+        "role": "neutral",
+        "displayName": "Scrim Black",
+        "canonical": "oklch(0% 0 0)",
+        "tonalRamp": [
+          "rgba(0, 0, 0, 0.15)",
+          "rgba(0, 0, 0, 0.2)",
+          "rgba(0, 0, 0, 0.25)",
+          "rgba(0, 0, 0, 0.28)",
+          "rgba(0, 0, 0, 0.3)",
+          "rgba(0, 0, 0, 0.35)",
+          "rgba(0, 0, 0, 0.4)",
+          "rgba(0, 0, 0, 0.45)",
+          "rgba(0, 0, 0, 0.5)",
+          "rgba(0, 0, 0, 0.55)",
+          "rgba(0, 0, 0, 0.6)",
+          "rgba(0, 0, 0, 0.65)",
+          "rgba(0, 0, 0, 0.7)",
+          "rgba(0, 0, 0, 0.75)",
+          "rgba(0, 0, 0, 0.76)",
+          "rgba(0, 0, 0, 0.8)"
+        ]
+      },
+      "warm-grey-mid": {
+        "role": "neutral",
+        "displayName": "Warm Grey Mid",
+        "canonical": "oklch(64% 0.015 84)",
+        "tonalRamp": [
+          "#8b8578"
+        ]
+      },
+      "warm-grey-soft": {
+        "role": "neutral",
+        "displayName": "Warm Grey Soft",
+        "canonical": "oklch(87% 0.017 85)",
+        "tonalRamp": [
+          "#ddd6c7"
+        ]
+      },
+      "warm-grey-deep": {
+        "role": "neutral",
+        "displayName": "Warm Grey Deep",
+        "canonical": "oklch(25% 0.012 85)",
+        "tonalRamp": [
+          "#2a261d"
+        ]
+      },
+      "warm-grey-edge": {
+        "role": "neutral",
+        "displayName": "Warm Grey Edge",
+        "canonical": "oklch(31% 0.013 82)",
+        "tonalRamp": [
+          "#3a352a"
+        ]
+      },
+      "warm-grey-hover": {
+        "role": "neutral",
+        "displayName": "Warm Grey Hover",
+        "canonical": "oklch(23% 0.011 82)",
+        "tonalRamp": [
+          "#232019"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Masthead",
+        "purpose": "Page titles only, set tight at 32px."
+      },
+      "title": {
+        "displayName": "Register Title",
+        "purpose": "Section and group heads."
+      },
+      "body": {
+        "displayName": "Voice",
+        "purpose": "Prose, controls, descriptions."
+      },
+      "label": {
+        "displayName": "Stamp",
+        "purpose": "Uppercase tracked labels above measured values."
+      },
+      "measurement": {
+        "displayName": "Measurement",
+        "purpose": "Numbers, model ids, shortcuts, token counts only."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Dense secondary text and table cells."
+      },
+      "body-sm": {
+        "displayName": "Small Body",
+        "purpose": "Descriptions and helper text."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Nav items and buttons."
+      },
+      "body-lg": {
+        "displayName": "Large Body",
+        "purpose": "Lead descriptions."
+      },
+      "title-sm": {
+        "displayName": "Small Title",
+        "purpose": "Panel headings."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Modal and empty-state headlines."
+      },
+      "stat": {
+        "displayName": "Stat",
+        "purpose": "Measured values in registers."
+      }
+    },
+    "shadows": [
+      {
+        "name": "hairline-inset",
+        "value": "inset 0 1px 0 rgba(237, 233, 224, 0.06)",
+        "purpose": "The only depth on in-page panels."
+      },
+      {
+        "name": "floating",
+        "value": "0 24px 60px -16px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(237, 233, 224, 0.07)",
+        "purpose": "Modals and the overlay slab."
+      },
+      {
+        "name": "overlay",
+        "value": "0 28px 70px -18px rgba(0, 0, 0, 0.85), 0 2px 8px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(237, 233, 224, 0.06)",
+        "purpose": "The always-on-top quick-ask window."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Default deceleration for state changes."
+      },
+      {
+        "name": "ease-quick",
+        "value": "cubic-bezier(0.3, 0, 0.2, 1)",
+        "purpose": "Hover and focus transitions."
+      },
+      {
+        "name": "view-enter",
+        "value": "opacity 0, translateY(6px) \u2192 none, 280ms",
+        "purpose": "A single restrained rise when a view mounts."
+      },
+      {
+        "name": "key-travel",
+        "value": "translateY(1px)",
+        "purpose": "Primary buttons depress like a physical key."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide",
+        "value": "1120px"
+      },
+      {
+        "name": "narrow",
+        "value": "900px"
+      },
+      {
+        "name": "compact",
+        "value": "820px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single filled action on a page; a physical bone key.",
+      "html": "<button class=\"ds-btn-primary\">Quick ask</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 16px; border: 1px solid #e7e1d4; border-radius: 6px; background: #e7e1d4; color: #12100c; font-family: 'Inter Variable', Inter, sans-serif; font-size: 12.5px; font-weight: 520; letter-spacing: -0.004em; cursor: pointer; transition: background 120ms cubic-bezier(0.16,1,0.3,1), transform 120ms; } .ds-btn-primary:hover { background: #f3eee2; } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid #c9a45c; outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary action: hairline border, no fill.",
+      "html": "<button class=\"ds-btn-ghost\">Change model</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px; border: 1px solid rgba(237,233,224,0.1); border-radius: 6px; background: transparent; color: #ede9e0; font-family: 'Inter Variable', Inter, sans-serif; font-size: 12.5px; font-weight: 500; cursor: pointer; transition: background 120ms, border-color 120ms; } .ds-btn-ghost:hover { background: #232019; border-color: rgba(237,233,224,0.18); } .ds-btn-ghost:focus-visible { outline: 2px solid #c9a45c; outline-offset: 2px; }"
+    },
+    {
+      "name": "Register Row",
+      "kind": "custom",
+      "description": "The core grouping device: a hairline-ruled row, never a card.",
+      "html": "<div class=\"ds-register\"><div class=\"ds-register-head\"><span>SPEND</span><span class=\"ds-mono\">$0.00</span></div><div class=\"ds-register-row\"><span>OpenAI</span><span class=\"ds-mono\">Ready</span></div></div>",
+      "css": ".ds-register { border-top: 1px solid rgba(237,233,224,0.1); color: #ede9e0; font-family: 'Inter Variable', Inter, sans-serif; } .ds-register-head { display: flex; justify-content: space-between; padding: 15px 0 17px; font-size: 9.5px; font-weight: 620; letter-spacing: 0.13em; text-transform: uppercase; color: #575248; } .ds-register-row { display: flex; justify-content: space-between; padding: 9px 0; border-top: 1px solid rgba(237,233,224,0.055); font-size: 12px; color: #a8a296; } .ds-mono { font-family: 'JetBrains Mono Variable', ui-monospace, monospace; font-variant-numeric: tabular-nums; color: #ede9e0; }"
+    },
+    {
+      "name": "Active Nav Item",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Brass dot and brass icon; no filled pill.",
+      "html": "<button class=\"ds-nav is-active\"><span>Home</span></button>",
+      "css": ".ds-nav { position: relative; display: flex; align-items: center; width: 100%; height: 30px; padding: 0 9px; border: 0; border-radius: 6px; background: transparent; color: #a8a296; font-family: 'Inter Variable', Inter, sans-serif; font-size: 12.8px; text-align: left; cursor: pointer; } .ds-nav:hover { background: rgba(237,233,224,0.04); color: #ede9e0; } .ds-nav.is-active { color: #ede9e0; font-weight: 520; } .ds-nav.is-active::after { content: ''; position: absolute; right: 9px; top: 50%; width: 4px; height: 4px; margin-top: -2px; border-radius: 50%; background: #c9a45c; box-shadow: 0 0 0 3px rgba(201,164,92,0.12); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Instrument",
+    "overview": "Klyro's control panel is a precision instrument on a dark desk: warm graphite ground, bone type, hairline rules, and one muted brass signal that marks what is live. It rejects the rounded-card dashboard, the orange SaaS accent, glow gradients, and glassmorphism because those make desktop AI tools look interchangeable. The overlay is the product; the panel recedes. Every grouping is a ruled register, not a card; every button is a physical key; every measured value is set in mono.",
+    "keyCharacteristics": [
+      "Warm near-black ground, never blue-black",
+      "Bone type, never pure white",
+      "One brass signal per screen",
+      "Hairline rules instead of card borders",
+      "Measurements in mono; prose in Inter",
+      "Shadows only on genuinely floating layers"
+    ],
+    "rules": [
+      {
+        "name": "One Lit Thing",
+        "body": "Brass marks a single live or active state per screen. It is never a fill, gradient, or second accent.",
+        "section": "colors"
+      },
+      {
+        "name": "Rules, Not Cards",
+        "body": "Sections open with a top hairline and separate rows with 5.5% bone rules. Cards are reserved for the hero console and discrete provider items.",
+        "section": "elevation"
+      },
+      {
+        "name": "Mono Means Measured",
+        "body": "JetBrains Mono is only for numbers, model ids, shortcuts, and token counts. Never for prose.",
+        "section": "typography"
+      },
+      {
+        "name": "State In Words",
+        "body": "Every coloured dot or badge is accompanied by a written state; colour never carries meaning alone.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do group with whitespace and hairlines.",
+      "Do keep one filled primary action per view.",
+      "Do set page titles tight at 32px/560.",
+      "Do let the overlay stay content-sized."
+    ],
+    "donts": [
+      "Don't introduce a second accent hue or a gradient.",
+      "Don't add shadows to in-page panels.",
+      "Don't use pill navigation or chip tab bars.",
+      "Don't fabricate metrics or unmeasured states."
+    ]
+  }
+}

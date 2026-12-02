@@ -51,8 +51,8 @@ export function MicrophonePermissionModal({
 
         <div className="overlay__mic-modal-box">
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
-            <AlertCircle className="icon icon--xs" style={{ color: '#fb923c', marginTop: 2, flexShrink: 0 }} aria-hidden="true" />
-            <div style={{ fontSize: 12, lineHeight: 1.5, color: '#e2e8f0' }}>
+            <AlertCircle className="icon icon--xs" style={{ color: '#ddb874', marginTop: 2, flexShrink: 0 }} aria-hidden="true" />
+            <div style={{ fontSize: 12, lineHeight: 1.5, color: '#ede9e0' }}>
               <strong>{isMac ? 'How to enable on macOS:' : 'How to enable on Windows:'}</strong>
               <ol style={{ margin: '6px 0 0 16px', padding: 0 }}>
                 {isMac ? (
